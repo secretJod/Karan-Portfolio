@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     "TypeScript",
     "Portfolio",
     "Python Developer",
+    "C++",
+    "CUDA",
+    "MCP",
+    "AI Security",
   ],
   authors: [{ name: "Karan Upadhyay", url: "https://karan-portfolio-three-liard.vercel.app" }],
   creator: "Karan Upadhyay",
@@ -41,7 +45,7 @@ export const metadata: Metadata = {
     url: "https://karan-portfolio-three-liard.vercel.app",
     title: "Karan Upadhyay - Full-Stack & Applied AI Engineer",
     description:
-      "Explore the portfolio of Karan Upadhyay, featuring a production URL shortener in Go, an AI learning workspace and a shipped React Native app.",
+      "Explore the portfolio of Karan Upadhyay, featuring a React Native app on the App Store and Google Play, a C++/CUDA LLM inference engine and open-source AI security work.",
   },
 
   twitter: {

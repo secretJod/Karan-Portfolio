@@ -5,6 +5,9 @@ import Projects from "@/components/pages/projects";
 import History from "@/components/pages/history";
 import Contact from "@/components/pages/contact";
 
+// Re-check live links every 10 minutes
+export const revalidate = 600;
+
 /**
  * Karan Upadhyay - Portfolio Home Page
  * This file assembles the sections of the portfolio.

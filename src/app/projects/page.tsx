@@ -1,10 +1,14 @@
-import { projects } from "@/lib/data";
+import { getProjects } from "@/lib/live-links";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {ArrowLeft } from "lucide-react";
 import ProjectList from "./projectlist";
 
-export default function Projects() {
+// Re-check live links every 10 minutes
+export const revalidate = 600;
+
+export default async function Projects() {
+  const projects = await getProjects();
 
   return (
     <section className="flex flex-col min-h-dvh py-20 items-center justify-center bg-muted/10">

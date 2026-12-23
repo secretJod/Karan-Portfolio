@@ -2,11 +2,13 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { projects } from "@/lib/data";
+import { getProjects } from "@/lib/live-links";
 import * as React from "react";
 import { ParallaxScroll } from "@/components/common/ParallaxProjectCard";
 
-export default function Projects() {
+export default async function Projects() {
+  const projects = await getProjects();
+
   return (
     <section
       id="projects"
@@ -18,14 +20,13 @@ export default function Projects() {
             Projects
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            Here are some of my featured works, ranging from AI-powered
-            conversational assistants to high-performance system architectures.
+            Featured work, from an app live on the App Store and Google Play to an
+            LLM inference engine written from scratch in C++ and CUDA.
           </p>
         </div>
       </div>
       <div className=" flex items-center w-full max-w-md md:max-w-4xl lg:max-w-5xl xl:max-w-6xl mx-auto px-10 xl:px-0  ">
-        {/* This will display your Intelligent Shopping Assistant and Shortly URL Shortener */}
-        <ParallaxScroll projects={projects.slice(0, 2)} />
+        <ParallaxScroll projects={projects.slice(0, 4)} />
       </div>
 
       <Link href="/projects">

@@ -101,6 +101,21 @@ export default function History() {
                       ))}
                     </ul>
                   )}
+                  {item.links && (
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                      {item.links.map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-4"
+                        >
+                          {l.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               </div>
             ))}

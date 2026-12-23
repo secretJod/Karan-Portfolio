@@ -43,8 +43,9 @@ export default function AboutMe() {
             Hi, I'm Karan — a Full-Stack & Applied AI Engineer at Jain
             Irrigation Systems, where I shipped a React Native app to the App
             Store and Google Play as sole developer and build internal tools
-            with multi-agent Claude Code workflows. I'm also pursuing an MCA in
-            AI &amp; ML.
+            with multi-agent Claude Code workflows. Outside work I wrote an LLM
+            inference engine in C++ and CUDA, and I contribute to open-source
+            AI security tools. I'm also pursuing an MCA in AI &amp; ML.
           </motion.p>
         </div>
 
