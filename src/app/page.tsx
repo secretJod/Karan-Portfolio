@@ -5,7 +5,7 @@ import Projects from "@/components/pages/projects";
 import History from "@/components/pages/history";
 import Contact from "@/components/pages/contact";
 
-// Re-check live links every 10 minutes
+// Refresh live links from GitHub every 10 minutes
 export const revalidate = 600;
 
 /**

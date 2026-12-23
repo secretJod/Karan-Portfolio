@@ -67,6 +67,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/Karan2026.pdf"
+              prefetch={false}
               target="_blank"
               className="social-link"
               aria-label="View Karan Upadhyay's resume"
@@ -79,7 +80,7 @@ export default function Hero() {
             <span>Karan</span>
             <span className="block lg:inline text-primary"> Upadhyay</span>
           </h1>
-          <p className="font-serif text-xl pt-4 lg:pt-9 text-muted-foreground">
+          <p className="font-serif text-xl pt-4 lg:pt-9 text-muted-foreground text-center md:text-left">
             Full-Stack &amp; Applied AI Engineer
           </p>
           <p className="font-serif text-sm pt-2 text-muted-foreground text-center md:text-left">

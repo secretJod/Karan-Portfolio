@@ -20,8 +20,8 @@ export type Project = {
   appStore?: string;
   playStore?: string;
   /**
-   * "owner/repo". The live link is read from that repo's GitHub homepage field
-   * and only shown while the site responds (see lib/live-links.ts).
+   * "owner/repo". The live link is read from that repo's GitHub homepage field,
+   * falling back to `live` (see lib/live-links.ts).
    */
   liveFromRepo?: string;
 };
@@ -67,6 +67,7 @@ export const projects: Project[] = [
     technologies: ["React", "Django", "Flask", "Groq", "PostgreSQL", "Docker"],
     image: "/placeholder.jpg",
     github: "https://github.com/secretJod/DealFlow",
+    live: "https://dealflow.karanupadhyay1220.workers.dev",
     liveFromRepo: "secretJod/DealFlow",
   },
   {
@@ -91,7 +92,7 @@ export const projects: Project[] = [
     id: 7,
     title: "URL Shortener",
     description:
-      "Go URL shortener with a cache-first redirect path, API-key auth and sliding-window rate limiting. Click analytics run off the redirect path through a Redis Streams consumer group. Ships with Docker, GitHub Actions, Prometheus + Grafana monitoring and k6 load tests. Team project.",
+      "Go URL shortener with a cache-first redirect path, API-key auth and sliding-window rate limiting. Click analytics run off the redirect path through a Redis Streams consumer group. Ships with Docker, GitHub Actions, Prometheus + Grafana monitoring and k6 load tests.",
     technologies: ["Go", "Fiber", "React", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "Prometheus", "Grafana", "k6"],
     image: "/url.jpg",
     github: "https://github.com/secretJod/Url-Shortner",
@@ -179,7 +180,7 @@ export const historyData: HistoryItem[] = [
     highlights: [
       "Microsoft PyRIT: cipher prompts now explain how digits are encoded, so target models decode numbers correctly.",
       "agentic_security: leak detector now catches card numbers followed by a CVV or expiry date.",
-      "agentic_security: sandbox-escape detector now recognises /.dockerenv checks.",
+      "agentic_security: sandbox-escape detector now recognizes /.dockerenv checks.",
     ],
     links: [
       { label: "PyRIT #4364", href: "https://github.com/microsoft/PyRIT/pull/4364" },

@@ -68,17 +68,20 @@ export default function Navbar() {
         const sections: HTMLElement[] = navLinks
           .map((link) => document.getElementById(link.id))
           .filter((el) => el !== null) as HTMLElement[];
-        const scrollPosition = window.scrollY + 160;
-
         let currentSection = "home";
+        // The hero is sticky and always at the top, so the last section to
+        // have reached the header is the current one.
         for (const section of sections) {
-          if (
-            section.offsetTop <= scrollPosition &&
-            section.offsetTop + section.offsetHeight > scrollPosition
-          ) {
+          if (section.getBoundingClientRect().top <= 160) {
             currentSection = section.id;
-            break;
           }
+        }
+        // The last section is too short to reach the header on tall screens.
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+        if (atBottom && sections.length > 0) {
+          currentSection = sections[sections.length - 1].id;
         }
         setActiveSection(currentSection);
       };

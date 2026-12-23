@@ -12,24 +12,16 @@ async function repoHomepage(repo: string): Promise<string | undefined> {
   return homepage?.startsWith("https://") ? homepage : undefined;
 }
 
-async function isUp(url: string): Promise<boolean> {
-  const res = await fetch(url, {
-    next: { revalidate: 600 },
-    signal: AbortSignal.timeout(5000),
-  });
-  return res.ok;
-}
-
-/** Projects with `live` filled in for repos whose public URL is currently up. */
+/** Projects with `live` kept in sync with the repo's GitHub homepage field. */
 export async function getProjects(): Promise<Project[]> {
   return Promise.all(
     projects.map(async (project) => {
       if (!project.liveFromRepo) return project;
       try {
         const url = await repoHomepage(project.liveFromRepo);
-        if (url && (await isUp(url))) return { ...project, live: url };
+        if (url) return { ...project, live: url };
       } catch {
-        // GitHub or the site is unreachable: show the card without a live link.
+        // GitHub is unreachable: keep the link from data.ts.
       }
       return project;
     }),

@@ -1,10 +1,24 @@
 import { getProjects } from "@/lib/live-links";
 import { Button } from "@/components/ui/button";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {ArrowLeft } from "lucide-react";
 import ProjectList from "./projectlist";
 
-// Re-check live links every 10 minutes
+export const metadata: Metadata = {
+  title: "Projects - Karan Upadhyay",
+  description:
+    "Projects by Karan Upadhyay: mobile apps, AI tools, an LLM inference engine, security tooling and internal business platforms.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    type: "website",
+    url: "/projects",
+    title: "Projects - Karan Upadhyay",
+    images: ["/opengraph-image"],
+  },
+};
+
+// Refresh live links from GitHub every 10 minutes
 export const revalidate = 600;
 
 export default async function Projects() {
