@@ -110,7 +110,7 @@ export default function Navbar() {
           <ul className="flex items-center space-x-6">
             {navLinks.map((link) => {
               const isActive =
-                (pathname === "/projects" && link.id === "projects") ||
+                (pathname.startsWith("/projects") && link.id === "projects") ||
                 (pathname === "/" && activeSection === link.id);
 
               return (
@@ -143,7 +143,7 @@ export default function Navbar() {
             <DropdownMenuContent align="end" className="w-48">
               {navLinks.map((link) => {
                 const isActive =
-                  (pathname === "/projects" && link.id === "projects") ||
+                  (pathname.startsWith("/projects") && link.id === "projects") ||
                   (pathname === "/" && activeSection === link.id);
                 return (
                   <DropdownMenuItem key={link.id}>

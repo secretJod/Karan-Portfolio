@@ -42,8 +42,8 @@ export default async function Projects() {
             Projects
           </h1>
           <p className="text-lg text-muted-foreground mb-4">
-            Here are all of the projects I've worked on. Each project showcases
-            different technologies and skills.
+            Every project has a full case study: the problem, how it works, the
+            hard engineering and the results.
           </p>
         </div>
       </div>

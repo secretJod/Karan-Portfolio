@@ -1,5 +1,5 @@
 "use client";
-import { Project, projects } from "@/lib/data";
+import { Project } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -15,9 +15,23 @@ import {
 
 import { useState } from "react";
 
-export default function ProjectList({ projects }: { projects: Project[] }) {
+const filters = [
+  { id: "all", label: "All" },
+  { id: "work", label: "Work at JISL" },
+  { id: "personal", label: "Personal" },
+] as const;
+
+export default function ProjectList({
+  projects: allProjects,
+}: {
+  projects: Project[];
+}) {
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const projects = allProjects.filter(
+    (p) => filter === "all" || p.category === filter,
+  );
   const [currentPage, setCurrentPage] = useState(1);
-  const projectsperpage = 3;
+  const projectsperpage = 5;
 
   const totalpages = Math.ceil(projects.length / projectsperpage);
 
@@ -44,6 +58,21 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
 
   return (
     <div className="flex flex-col gap-8 w-full">
+      <div className="flex flex-wrap justify-center gap-2">
+        {filters.map(({ id, label }) => (
+          <Button
+            key={id}
+            variant={filter === id ? "default" : "outline"}
+            aria-pressed={filter === id}
+            onClick={() => {
+              setFilter(id);
+              setCurrentPage(1);
+            }}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
       {projects.length > 2 && (
         <p className="text-sm text-muted-foreground text-center">
           Showing {startindex + 1}-{Math.min(endindex, projects.length)} of{" "}
@@ -54,7 +83,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         <HorizontalProjectCard key={project.id} project={project} />
       ))}
 
-      {projects.length > 2 && (
+      {totalpages > 1 && (
         <div className="w-full max-w-5xl mx-auto px-10 xl:px-0">
           <Pagination>
             <PaginationContent>

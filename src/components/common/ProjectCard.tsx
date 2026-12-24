@@ -1,7 +1,8 @@
 // components/common/ProjectCard.tsx
 
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { IconBrandAppleFilled, IconBrandGithub, IconBrandGooglePlay } from '@tabler/icons-react';
 import { Separator } from '@/components/ui/separator';
 import TechBadge from '@/components/common/TechBadge'; // <-- Import the new TechBadge
@@ -42,8 +43,11 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-semibold text-primary mb-2">{project.title}</h3>
+        <h3 className="text-xl font-semibold text-primary mb-2"><Link href={`/projects/${project.slug}`} className="hover:underline underline-offset-4">{project.title}</Link></h3>
         <p className="text-muted-foreground mb-4 ">{project.description}</p>
+          <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            Read case study <ArrowRight className="w-4 h-4" />
+          </Link>
         <Separator className="my-4" />
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -93,8 +97,11 @@ export function HorizontalProjectCard({ project }: { project: Project }) {
       </div>
       <div className="p-6 flex flex-col justify-between md:w-2/3">
         <div>
-          <h3 className="text-xl font-semibold text-primary mb-2">{project.title}</h3>
+          <h3 className="text-xl font-semibold text-primary mb-2"><Link href={`/projects/${project.slug}`} className="hover:underline underline-offset-4">{project.title}</Link></h3>
           <p className="text-muted-foreground mb-4">{project.description}</p>
+          <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            Read case study <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
         <Separator className="my-4" />
         <div className="flex flex-wrap gap-2">
