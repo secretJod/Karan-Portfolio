@@ -3,36 +3,173 @@
 import { clsx } from "clsx";
 import { historyData, type HistoryItem } from "@/lib/data";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { useEffect, useId, useRef, useState } from "react";
 
-function Stats({ stats }: { stats: HistoryItem["stats"] }) {
+function TimelineCard({ item, right }: { item: HistoryItem; right: boolean }) {
+  const [open, setOpen] = useState(false);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const detailsId = useId();
+  // Cards with a lot to say also grow sideways, across the timeline.
+  const wide = item.sections.length > 2;
+
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+
   return (
-    <dl className="grid grid-cols-3 gap-3">
-      {stats.map((s) => (
-        <div key={s.label} className="flex flex-col-reverse justify-end">
-          <dt className="text-xs leading-tight text-muted-foreground">
-            {s.label}
-          </dt>
-          <dd className="text-lg font-bold text-primary">{s.value}</dd>
+    // On desktop every row keeps the closed card's height, and overlaps the
+    // previous row so left and right cards interlock. Rows ignore the pointer
+    // because they cover the card above; only the card itself reacts.
+    <div
+      className={clsx(
+        "relative pl-12 md:pl-0 pb-7 md:pb-0 md:h-72 md:pointer-events-none md:not-last:mb-[-7.5rem]",
+        "transition-[z-index] duration-300",
+        open ? "z-30" : "z-0",
+      )}
+    >
+      {/* Icon Container */}
+      <div className="absolute top-4 left-4 md:left-1/2 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center -translate-x-1/2 z-10">
+        <item.icon className="w-4 h-4 text-white" />
+      </div>
+      {/* Connector from the icon to its card */}
+      <div
+        className={clsx(
+          "hidden md:block absolute top-8 h-px w-8 bg-border",
+          right ? "left-1/2" : "right-1/2",
+        )}
+      />
+
+      <motion.article
+        className={clsx(
+          "relative z-20 flex flex-col p-5 rounded-lg border border-border bg-card text-left pointer-events-auto",
+          "md:absolute md:top-0 md:min-h-72 transition-[width,box-shadow] duration-300 ease-out motion-reduce:transition-none",
+          right ? "md:right-0" : "md:left-0",
+          open && wide ? "md:w-[44rem]" : "md:w-[calc(50%-2rem)]",
+          open && "shadow-2xl",
+        )}
+        initial={{ opacity: 0, x: right ? 50 : -50, scale: 0.9 }}
+        whileInView={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, margin: "-100px" }}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== "mouse") return;
+          // A short delay so cards don't open while scrolling past them.
+          hoverTimer.current = setTimeout(() => setOpen(true), 120);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
+          clearTimeout(hoverTimer.current);
+          setOpen(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        <p className="text-sm text-muted-foreground">{item.date}</p>
+        <h3 className="text-lg font-bold text-primary leading-snug">
+          {item.title}
+        </h3>
+        <p className="text-sm font-semibold">{item.organization}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+
+        <dl className="mt-auto pt-4 grid grid-cols-3 gap-3">
+          {item.stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end">
+              <dt className="text-xs leading-tight text-muted-foreground">
+                {s.label}
+              </dt>
+              <dd className="text-lg font-bold text-primary">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={detailsId}
+          aria-label={`Details: ${item.title}`}
+          onClick={(e) => {
+            // With a mouse the card is already open from hovering, so a click
+            // must not close it. Touch and keyboard toggle.
+            const mouse =
+              e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+            clearTimeout(hoverTimer.current);
+            setOpen(mouse ? true : !open);
+          }}
+          className={clsx(
+            "mt-3 inline-flex items-center gap-1 self-start rounded-sm text-sm font-medium text-primary cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            // Closed: the whole card is the tap target.
+            !open && "after:absolute after:inset-0",
+          )}
+        >
+          {open ? "Less" : "Details"}
+          <ChevronDown
+            className={clsx(
+              "w-4 h-4 transition-transform duration-300",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+
+        <div
+          id={detailsId}
+          inert={!open}
+          className={clsx(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+            open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="overflow-hidden min-w-0">
+            {/* Fixed width so the text doesn't rewrap while the card grows */}
+            <div
+              className={clsx(
+                "mt-4 border-t border-border pt-4",
+                wide && "md:w-[41.375rem]",
+              )}
+            >
+              <div
+                className={clsx("grid gap-x-8 gap-y-5", wide && "md:grid-cols-2")}
+              >
+                {item.sections.map((section) => (
+                  <div key={section.heading}>
+                    <h4 className="text-sm font-bold text-primary">
+                      {section.heading}
+                    </h4>
+                    <ul className="mt-1.5 list-disc pl-4 space-y-1 text-sm text-muted-foreground">
+                      {section.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {item.links && (
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 pb-1">
+                  {item.links.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      {...(l.href.startsWith("http") && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4"
+                    >
+                      {l.label} <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      ))}
-    </dl>
+      </motion.article>
+    </div>
   );
 }
 
 export default function History() {
   const containerRef = useRef(null);
-  const [selected, setSelected] = useState<HistoryItem | null>(null);
-  const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end end"],
@@ -47,7 +184,8 @@ export default function History() {
   return (
     <section
       id="career" // This matches the link in your navbar
-      className="flex items-start justify-center min-h-screen"
+      // Cards slide in from the side; clip so phones don't scroll sideways
+      className="flex items-start justify-center min-h-screen overflow-x-clip"
     >
       <div className="flex flex-col items-center py-27 w-full">
         <div className="max-w-3xl text-center px-4 lg:px-0">
@@ -55,8 +193,8 @@ export default function History() {
             Career & Education
           </h2>
           <p className="text-lg text-muted-foreground mb-10">
-            Work, open source, awards and study, newest first. Open a card for
-            the full story.
+            Work, open source, awards and study, newest first. Hover or tap
+            a card for the full story.
           </p>
         </div>
 
@@ -74,123 +212,15 @@ export default function History() {
             </motion.div>
           </div>
 
-          {/* Every card is the same height. On desktop each row overlaps the
-              previous one so left and right cards interlock. The wrappers
-              ignore the pointer because they cover the card above. */}
-          {historyData.map((item, index) => {
-            const right = index % 2 === 0;
-            return (
-              <div
-                key={item.title}
-                className="relative pl-12 md:pl-0 pb-7 md:pb-0 md:pointer-events-none md:not-last:mb-[-7.5rem]"
-              >
-                {/* Icon Container */}
-                <div className="absolute top-4 left-4 md:left-1/2 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center -translate-x-1/2 z-10">
-                  <item.icon className="w-4 h-4 text-white" />
-                </div>
-                {/* Connector from the icon to its card */}
-                <div
-                  className={clsx(
-                    "hidden md:block absolute top-8 h-px w-8 bg-border",
-                    right ? "left-1/2" : "right-1/2",
-                  )}
-                />
-
-                <motion.article
-                  className={clsx(
-                    "relative flex flex-col p-5 rounded-lg border border-border bg-card w-full text-left md:h-72 pointer-events-auto",
-                    "transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-ring",
-                    "md:w-[calc(50%-2rem)]",
-                    right ? "md:ml-auto" : "md:mr-auto",
-                  )}
-                  initial={{ opacity: 0, x: right ? 50 : -50, scale: 0.9 }}
-                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                >
-                  <p className="text-sm text-muted-foreground">{item.date}</p>
-                  <h3 className="text-lg font-bold text-primary leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm font-semibold">{item.organization}</p>
-                  <p className="mt-2 text-sm text-muted-foreground md:line-clamp-3">
-                    {item.description}
-                  </p>
-                  <div className="mt-auto pt-4">
-                    <Stats stats={item.stats} />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelected(item);
-                        setOpen(true);
-                      }}
-                      aria-label={`View details: ${item.title}`}
-                      // The ::after makes the whole card clickable
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline outline-none after:absolute after:inset-0 cursor-pointer"
-                    >
-                      View details <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </motion.article>
-              </div>
-            );
-          })}
+          {historyData.map((item, index) => (
+            <TimelineCard
+              key={item.title}
+              item={item}
+              right={index % 2 === 0}
+            />
+          ))}
         </div>
       </div>
-
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent className="w-full sm:max-w-xl overflow-y-auto gap-0 pb-10">
-          {selected && (
-            <>
-              <SheetHeader className="p-6 pb-4 text-left">
-                <p className="text-sm text-muted-foreground">{selected.date}</p>
-                <SheetTitle className="text-3xl font-serif tracking-tight leading-tight">
-                  {selected.title}
-                </SheetTitle>
-                <p className="font-semibold">{selected.organization}</p>
-                <SheetDescription className="text-base">
-                  {selected.description}
-                </SheetDescription>
-              </SheetHeader>
-              <div className="px-6 space-y-8">
-                <div className="rounded-lg border border-border bg-muted/40 p-4">
-                  <Stats stats={selected.stats} />
-                </div>
-                {selected.sections.map((section) => (
-                  <div key={section.heading}>
-                    <h4 className="text-lg font-bold text-primary">
-                      {section.heading}
-                    </h4>
-                    <ul className="mt-2 list-disc pl-5 space-y-2 text-muted-foreground">
-                      {section.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                {selected.links && (
-                  <div className="flex flex-wrap gap-2">
-                    {selected.links.map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        {...(l.href.startsWith("http") && {
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                        })}
-                        className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm hover:bg-accent transition-colors"
-                      >
-                        {l.label} <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
     </section>
   );
 }

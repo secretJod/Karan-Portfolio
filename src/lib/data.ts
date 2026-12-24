@@ -184,7 +184,7 @@ export type HistoryItem = {
   description: string;
   /** Up to three short facts, shown on the card. */
   stats: { value: string; label: string }[];
-  /** Full story, shown in the detail panel. */
+  /** Full story, shown when the card opens. */
   sections: { heading: string; points: string[] }[];
   links?: { label: string; href: string }[];
 };
@@ -207,37 +207,34 @@ export const historyData: HistoryItem[] = [
       {
         heading: "Anubhuti Parent Connect",
         points: [
-          "Took a school app from architecture to the App Store, Google Play and web in 8 weeks. It has 58 screens and serves about 200 parents and 15 teachers.",
-          "Covers attendance, notices, homework, leave, fees, push notifications and a photo gallery that respects each family's consent.",
-          "Built a \"My Child\" album using face recognition on consented photos, at 96.4% precision and 91.8% recall. Unsure matches go to a teacher.",
-          "Handled the full store release cycle, including fixing an App Store rejection and getting the app approved.",
+          "Took a school app from architecture to both app stores and web in 8 weeks.",
+          "58 screens, used by about 200 parents and 15 teachers.",
+          "Built a consent-based face-recognition album: 96.4% precision, 91.8% recall.",
         ],
       },
       {
         heading: "Performance and reliability",
         points: [
-          "Led the v2.0.0 release: 17 performance, security and reliability issues fixed and verified in production.",
-          "Replaced 205 tag requests per album with one bulk request, from about 2,000ms to 16ms.",
-          "Indexed file lookups so they read 3 rows instead of scanning 1,222.",
-          "Cut the web bundle from 5.0MB to 0.92MB with compression and long-lived caching.",
-          "Tightened privacy, sign-in and data-consistency rules, and made repeated submissions safe.",
+          "Album tags: 205 requests down to 1, about 2,000ms to 16ms.",
+          "File lookups read 3 rows instead of 1,222.",
+          "Web bundle cut from 5.0MB to 0.92MB.",
+          "Fixed and verified 17 production issues in v2.0.0.",
         ],
       },
       {
         heading: "Internal platforms",
         points: [
-          "Shop-floor production app that works offline on tablets and syncs when the connection returns.",
-          "Invoice review platform where people check AI-extracted data before approval.",
-          "Vendor contract platform covering stages, deliverables and payments.",
-          "Also built a 3D solar installation map, a CRM portal, a tool-room inventory and a project tracker.",
+          "Offline-first production app for the shop floor.",
+          "Human review for AI-extracted invoices.",
+          "Vendor contracts from stages to payments.",
+          "Solar map, CRM portal, tool-room inventory and project tracker.",
         ],
       },
       {
         heading: "AI-driven engineering",
         points: [
-          "Designed a multi-agent Claude Code workflow: a lead agent plans, worker agents build in parallel, and I approve every production deploy.",
+          "Designed a multi-agent Claude Code workflow where I approve every production deploy.",
           "Built and deployed an MCP server that gives coding agents 81 design themes.",
-          "Set team conventions for working with AI: verify by running, ask before irreversible actions and never expose secrets.",
         ],
       },
     ],
