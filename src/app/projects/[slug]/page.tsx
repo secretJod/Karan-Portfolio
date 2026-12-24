@@ -14,6 +14,12 @@ import { getProjects } from "@/lib/live-links";
 export const revalidate = 600;
 export const dynamicParams = false;
 
+const categoryLabels = {
+  work: "Work at Jain Irrigation Systems",
+  personal: "Personal project",
+  hackathon: "Hackathon project",
+};
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -76,9 +82,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <header className="mt-10 grid gap-10 md:grid-cols-2 md:items-center">
         <div>
           <p className="text-sm text-muted-foreground">
-            {project.category === "work"
-              ? "Work at Jain Irrigation Systems"
-              : "Personal project"}
+            {categoryLabels[project.category]}
           </p>
           <h1 className="mt-2 text-4xl lg:text-5xl font-serif tracking-tight leading-tight">
             {project.title.replace(" (Work)", "")}

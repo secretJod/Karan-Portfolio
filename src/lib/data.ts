@@ -13,7 +13,7 @@ export type Project = {
   id: number;
   /** Case study URL; must have an entry in lib/case-studies. */
   slug: string;
-  category: "work" | "personal";
+  category: "work" | "personal" | "hackathon";
   title: string;
   description: string;
   technologies: string[];
@@ -174,6 +174,27 @@ export const projects: Project[] = [
     technologies: ["Claude Code", "Multi-agent orchestration", "tmux", "PowerShell"],
     image: "/agent-pipeline.webp",
   },
+  {
+    id: 14,
+    slug: "harassment-detection",
+    category: "hackathon",
+    title: "Women's Safety: Harassment Detection",
+    description:
+      "Computer vision system that flags possible harassment in live or recorded video. We gathered and labelled the training data by hand and trained an LSTM on it. The live app combines YOLOv8 person detection, distance and facial emotion into one risk score. Runner-up at GDG Bhopal.",
+    technologies: ["Python", "TensorFlow", "LSTM", "YOLOv8", "DeepFace", "OpenCV", "Flask"],
+    image: "/harassment-detection.webp",
+  },
+  {
+    id: 15,
+    slug: "swachchain",
+    category: "hackathon",
+    title: "SwachChain: AI Cleanliness Rating",
+    description:
+      "Citizens photograph litter and AI rates the area's cleanliness from 0 to 10. A YOLOv8 model that knows 60 types of litter scans each photo in tiles, so small items count too. Includes a React app, FastAPI service and MongoDB processing queue. Presented at the Bansal College hackathon.",
+    technologies: ["React", "TypeScript", "FastAPI", "YOLOv8", "OpenCV", "MongoDB", "Power BI"],
+    image: "/swachchain.webp",
+    github: "https://github.com/secretJod/SwachChain",
+  },
 ];
 
 export type HistoryItem = {
@@ -286,6 +307,34 @@ export const historyData: HistoryItem[] = [
     ],
   },
   {
+    icon: Trophy,
+    title: "Web3Spell Hackathon, Top 5",
+    organization: "AAo-Suto, solo entry",
+    date: "2026",
+    description:
+      "Competed alone in a two-day Web3 hackathon with AAo-Suto, a food app idea built around a crypto wallet.",
+    stats: [
+      { value: "Top 5", label: "finish" },
+      { value: "Solo", label: "competitor" },
+      { value: "2 days", label: "from idea to pitch" },
+    ],
+    sections: [
+      {
+        heading: "The idea",
+        points: [
+          "AAo-Suto brings blockchain to everyday food ordering, with a wallet and coins inside the app.",
+        ],
+      },
+      {
+        heading: "The hackathon",
+        points: [
+          "Planned, coded and pitched it alone over two days.",
+          "Presented the Web3, blockchain and crypto concept to the judges and finished in the top 5.",
+        ],
+      },
+    ],
+  },
+  {
     icon: Briefcase,
     title: "Software Development Intern",
     organization: "SmallFare (Remote)",
@@ -347,22 +396,80 @@ export const historyData: HistoryItem[] = [
     ],
   },
   {
+    icon: Code,
+    title: "SwachChain, Bansal College Hackathon",
+    organization: "Team project",
+    date: "2025",
+    description:
+      "Built and presented an app where citizens photograph litter and AI rates how clean the area is.",
+    stats: [
+      { value: "0-10", label: "cleanliness score" },
+      { value: "60", label: "litter types recognized" },
+      { value: "YOLOv8", label: "detection model" },
+    ],
+    sections: [
+      {
+        heading: "What we built",
+        points: [
+          "A React app that takes a photo and finds the city from the device's location.",
+          "A FastAPI service that scans the photo in tiles, so small litter is not missed.",
+          "A score based on how much of the photo is covered by litter.",
+          "A MongoDB queue and worker that process stored photos in the background.",
+        ],
+      },
+    ],
+    links: [{ label: "SwachChain case study", href: "/projects/swachchain" }],
+  },
+  {
+    icon: Trophy,
+    title: "GDG Bhopal Hackathon, Runner-up",
+    organization: "Women's safety: harassment detection",
+    date: "2025",
+    description:
+      "Built a computer vision system that flags possible harassment in live or recorded video.",
+    stats: [
+      { value: "2nd", label: "place" },
+      { value: "By hand", label: "data gathered and labelled" },
+      { value: "LSTM", label: "trained on our own data" },
+    ],
+    sections: [
+      {
+        heading: "What we built",
+        points: [
+          "Gathered the data and labelled it manually, because the problem had no ready dataset.",
+          "Trained an LSTM that reads short sequences instead of single images.",
+          "Built a live app that combines YOLOv8 person detection, distance and facial emotion into one risk score.",
+          "Made it work on a live camera and on uploaded videos.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Harassment detection case study", href: "/projects/harassment-detection" },
+    ],
+  },
+  {
     icon: Award,
     title: "1st Prize, AI & ML Research Paper",
     organization: "International Conference",
     date: "2024",
     description:
-      "Awarded first prize for original research in artificial intelligence and machine learning.",
+      "First prize for research on detecting thyroid disease with machine learning.",
     stats: [
       { value: "1st", label: "prize" },
-      { value: "AI & ML", label: "research area" },
+      { value: "Thyroid", label: "disease detection" },
+      { value: "AI & ML", label: "in healthcare" },
     ],
     sections: [
       {
-        heading: "Award",
+        heading: "The research",
         points: [
-          "First prize at an international conference for an original AI and ML research paper.",
+          "Studied how machine learning can help detect thyroid disease early from patient data.",
+          "Thyroid disorders are common and often noticed late, so an early signal can help doctors decide who to test further.",
         ],
+      },
+      {
+        heading: "The award",
+        points: ["Won first prize for the paper at an international conference."],
       },
     ],
   },
@@ -386,14 +493,13 @@ export const historyData: HistoryItem[] = [
   },
   {
     icon: Code,
-    title: "Hackathons",
-    organization: "Smart India Hackathon, GDG Bhopal & more",
+    title: "More Hackathons",
+    organization: "Smart India Hackathon & Sheryians",
     date: "2023 - 2025",
     description:
       "Built and pitched working products under time pressure, as a developer and as a team lead.",
     stats: [
-      { value: "2nd", label: "GDG Bhopal" },
-      { value: "Top 5", label: "Web3Spell" },
+      { value: "Lead", label: "Smart India Hackathon team" },
       { value: "Top 10", label: "Sheryians Hackathon" },
     ],
     sections: [
@@ -401,8 +507,6 @@ export const historyData: HistoryItem[] = [
         heading: "Results",
         points: [
           "Smart India Hackathon: team lead, qualified through the internal round.",
-          "GDG Bhopal: runner-up.",
-          "Web3Spell: top 5.",
           "Sheryians Hackathon: top 10.",
         ],
       },
@@ -471,6 +575,9 @@ export const backendTech = [
   "pgvector",
   "LLM evaluation",
   "Fine-tuning",
+  "Computer vision",
+  "YOLO",
+  "TensorFlow",
   "LLM inference",
   "CUDA",
 ];

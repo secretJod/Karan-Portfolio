@@ -19,6 +19,7 @@ const filters = [
   { id: "all", label: "All" },
   { id: "work", label: "Work at JISL" },
   { id: "personal", label: "Personal" },
+  { id: "hackathon", label: "Hackathons" },
 ] as const;
 
 export default function ProjectList({
